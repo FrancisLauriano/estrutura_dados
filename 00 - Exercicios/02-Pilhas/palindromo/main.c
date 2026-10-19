@@ -40,7 +40,11 @@ int palindromo(char pal[]){
 
     tam = strlen(pal);
 
-    for(i = tam - 1; i >= 0; i -= 1){
+    for(i = 0; i < tam; i += 1){
+        empilhar(p, pal[i]);
+    }
+
+    for(i = 0; i < tam; i += 1){
         if(pal[i] != acessarTopo(p)){
             destruir(p);
             return 0;

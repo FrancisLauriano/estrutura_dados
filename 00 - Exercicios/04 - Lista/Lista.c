@@ -622,3 +622,32 @@ void maiorEMenor(Lista li){
 
     printf("Erro na lista\n");
 }
+
+// remover valor quando encontrar um valor n numa lista encadeada
+int removerValor(Lista l, int n){
+
+    if(l != NULL && l -> inicio != NULL){
+        Elem no = l -> inicio;
+
+        // se for o primeiro valor
+        if(no -> valor == n){
+            l -> inicio = no -> prox;
+            free(no);
+            return 1;
+        }
+
+        while(no -> prox != NULL){
+
+            if(no -> prox -> valor == n){
+                Elem exc = no -> prox;
+                no -> prox = exc -> prox;
+                free(exc);
+                return 1;
+            }
+
+            no = no -> prox;
+        }
+    }
+
+    return 0;
+}
